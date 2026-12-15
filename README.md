@@ -1,4 +1,4 @@
-# TRNG acústico × nível sonoro — reconhecimento de padrões
+# TRNG acústico × nível de intensidade sonoro — reconhecimento de padrões
 
 > **EN (summary).** Code for the paper *Pattern Recognition of Entropy Behavior in an Acoustic True Random Number
 > Generator Under Varying Sound Levels*. An ESP32 + MAX9814 microphone TRNG (raw ADC LSBs, no extractor) is recorded
@@ -20,7 +20,7 @@
 
 ## Pipeline em uma tabela
 
-Janela = bits entre duas leituras consecutivas do decibelímetro; todos os bits recebem o dB da leitura que **abre**
+Janela = bits entre duas leituras consecutivas do decibelímetro; todos os bits recebem o dB da leitura que abre
 a janela (`window_start_timestamp == db_timestamp` no código).
 
 | Passo | Pergunta | Técnica | Saídas | Seção do artigo |
@@ -54,8 +54,8 @@ python src/analysis/analise_completa.py --coletas /tmp/syn/continua1 /tmp/syn/co
 ## Formato esperado dos dados
 
 `janelas_decibelimetro.csv`, separador `;`, UTF-8, com (nomes alternativos aceitos estão em `COLS` no script):
-`db_value`, `p_one` (ou `n_ones`/`n_bits`), `lag1_corr`, `shannon_entropy` (se ausente, é calculada de `p_one`),
-`window_start_timestamp`. Todas as janelas dentro de `--min-db`/`--max-db` são usadas (não há filtro de janelas "estáveis").
+`db_value`, `p_one`, `lag1_corr`, `shannon_entropy` (se ausente, é calculada de `p_one`),
+`window_start_timestamp`. Todas as janelas dentro de `--min-db`/`--max-db` são usadas.
 
 
 ## Artigo e Citação
