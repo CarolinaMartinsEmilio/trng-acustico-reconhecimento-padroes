@@ -17,8 +17,6 @@
 | `src/analysis/analise_completa.py` | Pipeline completo: estatística descritiva por faixa (A1–A2) e aprendizado supervisionado (B1–B8) |
 | `tests/make_synthetic_data.py` | Gera dados **sintéticos** só para testar se o pipeline roda sem os dados reais |
 
-> **Formato serial:** o firmware envia **bytes binários** (`Serial.write`), então o coletor usa `--formato binario` (o padrão). O modo `ascii` só serve para firmwares que enviam os caracteres '0'/'1'.
-
 
 ## Pipeline em uma tabela
 
@@ -60,6 +58,6 @@ python src/analysis/analise_completa.py --coletas /tmp/syn/continua1 /tmp/syn/co
 `window_start_timestamp`. Todas as janelas dentro de `--min-db`/`--max-db` são usadas (não há filtro de janelas "estáveis").
 
 
-## Citação
+## Artigo e Citação
 
-MIT (ajuste se necessário). Cite o artigo correspondente quando publicado.
+O artigo e sua apresentação (PDF e vídeo) estão presentes nesse repositório. Cite o artigo se ele foi útil para o seu trabalho :)
